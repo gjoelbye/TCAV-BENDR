@@ -1,57 +1,45 @@
-BENDR-XAI
-==============================
+# TCAV-BENDR
 
-A short description of the project.
+Code for the paper **"Concept-Based Explainability for an EEG Transformer Model"** (IEEE MLSP 2023).
 
-Project Organization
-------------
+Anders Gjølbye Madsen, William Theodor Lehn-Schiøler, Áshildur Jónsdóttir, Bergdís Arnardóttir, Lars Kai Hansen
 
-    ├── LICENSE
-    ├── Makefile           <- Makefile with commands like `make data` or `make train`
-    ├── README.md          <- The top-level README for developers using this project.
-    ├── data
-    │   ├── external       <- Data from third party sources.
-    │   ├── interim        <- Intermediate data that has been transformed.
-    │   ├── processed      <- The final, canonical data sets for modeling.
-    │   └── raw            <- The original, immutable data dump.
-    │
-    ├── docs               <- A default Sphinx project; see sphinx-doc.org for details
-    │
-    ├── models             <- Trained and serialized models, model predictions, or model summaries
-    │
-    ├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-    │                         the creator's initials, and a short `-` delimited description, e.g.
-    │                         `1.0-jqp-initial-data-exploration`.
-    │
-    ├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-    │
-    ├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-    │   └── figures        <- Generated graphics and figures to be used in reporting
-    │
-    ├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-    │                         generated with `pip freeze > requirements.txt`
-    │
-    ├── setup.py           <- makes project pip installable (pip install -e .) so src can be imported
-    ├── src                <- Source code for use in this project.
-    │   ├── __init__.py    <- Makes src a Python module
-    │   │
-    │   ├── data           <- Scripts to download or generate data
-    │   │   └── make_dataset.py
-    │   │
-    │   ├── features       <- Scripts to turn raw data into features for modeling
-    │   │   └── build_features.py
-    │   │
-    │   ├── models         <- Scripts to train models and then use trained models to make
-    │   │   │                 predictions
-    │   │   ├── predict_model.py
-    │   │   └── train_model.py
-    │   │
-    │   └── visualization  <- Scripts to create exploratory and results oriented visualizations
-    │       └── visualize.py
-    │
-    └── tox.ini            <- tox file with settings for running tox; see tox.readthedocs.io
+[Paper on arXiv](https://arxiv.org/abs/2307.12745) · [Paper PDF](reports/Explainable_BENDR____MLSP_2023_Paper.pdf) · [Poster](reports/Poster_blue_2.pdf)
 
+The project applies Testing with Concept Activation Vectors (TCAV) to BENDR, a transformer model for EEG, using concepts defined both from labelled EEG data and from anatomically localised source activity.
 
---------
+## Repository layout
 
-<p><small>Project based on the <a target="_blank" href="https://drivendata.github.io/cookiecutter-data-science/">cookiecutter data science project template</a>. #cookiecutterdatascience</small></p>
+| Path | Contents |
+|---|---|
+| `src/concept generation/` | Scripts that build anatomical concepts for the TUH EEG and MMIDB datasets |
+| `src/source localization/` | Source-activity computation and the experiment runner |
+| `src/visualization/` | Notebooks for the TCAV figures and concept illustrations |
+| `data_process/` | Selection and preprocessing of TUH EEG recordings |
+| `jobs/` | Cluster job script for the TUH pipeline |
+| `notebooks/` | Pilots, sanity checks, concept-generation development and extra visualizations |
+| `reports/` | The paper, the poster and the figures |
+
+The BENDR model code and the TCAV implementation used in the experiments live in the companion fork [gjoelbye/BENDR](https://github.com/gjoelbye/BENDR).
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+## Data
+
+No datasets are distributed with this repository. The experiments use the [Temple University Hospital EEG Corpus](https://isip.piconepress.com/projects/tuh_eeg/) and the [EEG Motor Movement/Imagery Dataset](https://physionet.org/content/eegmmidb/) (MMIDB), which must be obtained from their providers. Paths in the scripts point to the original cluster locations and need to be adapted.
+
+## Citation
+
+```bibtex
+@inproceedings{madsen2023concept,
+  title     = {Concept-Based Explainability for an {EEG} Transformer Model},
+  author    = {Madsen, Anders Gj{\o}lbye and Lehn-Schi{\o}ler, William Theodor and J{\'o}nsd{\'o}ttir, {\'A}shildur and Arnard{\'o}ttir, Bergd{\'i}s and Hansen, Lars Kai},
+  booktitle = {2023 IEEE 33rd International Workshop on Machine Learning for Signal Processing (MLSP)},
+  year      = {2023},
+  note      = {arXiv:2307.12745}
+}
+```
